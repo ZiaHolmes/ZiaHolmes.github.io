@@ -340,4 +340,5 @@ body {
 @media (max-width: 640px) {
   .radio { flex-direction: column; gap: 20px; padding: 24px; }
   .window { width: 100%; }
+  .switches { gap: 40px; }
 }
