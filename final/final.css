@@ -336,9 +336,9 @@ body {
   text-align: center;
 }
 
-/* Small screens: stack the faceplate */
+/* Small screens: switches on top, display in the middle, VOL and TUNE side by side underneath */
 @media (max-width: 640px) {
-  .radio { flex-direction: column; gap: 20px; padding: 24px; }
-  .window { width: 100%; }
-  .switches { gap: 40px; }
+  .switches { order: -1; gap: 40px; }
+  .radio { flex-wrap: wrap; justify-content: space-around; gap: 24px 20px; padding: 24px; }
+  .window { order: -1; flex: 1 1 100%; }
 }
