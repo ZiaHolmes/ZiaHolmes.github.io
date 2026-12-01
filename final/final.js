@@ -15,6 +15,7 @@ const groups = document.querySelectorAll('.group');
 let numbers = [0, 0, 0];
 let dragging = false; 
 let lastAngle = 0;    
+let knobAngle = 0;
 
 function getAngle(event) {
   const box = knob.getBoundingClientRect();
@@ -44,6 +45,12 @@ tune.addEventListener('click', function () {
   groups[2].classList.remove('is-active');  
   groups[section - 1].classList.add('is-active');
 
+  if (section === 3) {
+    needle.style.setProperty('--pos', numbers[section - 1] / 9999 * 100 + '%');
+  } else {
+    needle.style.setProperty('--pos', numbers[section - 1] / 999 * 100 + '%');
+  }
+
   console.log(section);
 });
 
@@ -57,7 +64,7 @@ document.addEventListener('pointerup', function () {
 });
 
 document.addEventListener('pointermove', function (event) {
-    if (dragging === true) {
+  if (dragging === true) {
     let angle = getAngle(event);
     let change = angle - lastAngle;
 
@@ -76,13 +83,49 @@ document.addEventListener('pointermove', function (event) {
     }
 
     lastAngle = angle;
-        if (section === 3) {
+    knobAngle = knobAngle + change;
+    knob.style.setProperty('--angle', knobAngle + 'deg');
+
+    if (numbers[section - 1] < 0) {
+      numbers[section - 1] = 0;
+    }
+
+    if (section === 3) {
+      if (numbers[section - 1] > 9999) {
+        numbers[section - 1] = 9999;
+      }
+    } else {
+      if (numbers[section - 1] > 999) {
+        numbers[section - 1] = 999;
+      }
+    }
+
+    if (section === 3) {
       groups[section - 1].textContent = String(numbers[section - 1]).padStart(4, '0');
+      needle.style.setProperty('--pos', numbers[section - 1] / 9999 * 100 + '%');
     } else {
       groups[section - 1].textContent = String(numbers[section - 1]).padStart(3, '0');
+      needle.style.setProperty('--pos', numbers[section - 1] / 999 * 100 + '%');
     }
   }
 });
+
+resetSwitch.addEventListener('click', function () {
+  resetSwitch.setAttribute('aria-pressed', 'true');
+  setTimeout(function () {
+    resetSwitch.setAttribute('aria-pressed', 'false');
+  }, 200);
+
+  numbers = [0, 0, 0];
+
+  groups[0].textContent = '000';
+  groups[1].textContent = '000';
+  groups[2].textContent = '0000';
+
+  needle.style.setProperty('--pos', '0%');
+});
+
+Math.floor(Math.random() * 1000)
 
 
 
