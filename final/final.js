@@ -16,8 +16,6 @@ let numbers = [0, 0, 0];
 let dragging = false; 
 let lastAngle = 0;    
 let knobAngle = 0;
-const saveLabel = document.getElementById('saveLabel');
-let saved = false;
 
 function getAngle(event) {
   const box = knob.getBoundingClientRect();
@@ -148,18 +146,26 @@ randomSwitch.addEventListener('click', function () {
   }
 });
 
+// submit: press the button in, then show the number in an alert
 saveSwitch.addEventListener('click', function () {
-  if (saved === false) {
-    saved = true;
-    saveSwitch.setAttribute('aria-pressed', 'true');
-    saveLabel.textContent = 'SAVED';
-    saveLabel.classList.add('is-saved');
-  } else {
-    saved = false;
+  saveSwitch.setAttribute('aria-pressed', 'true');
+
+  // wait a moment so the button is drawn pressed in before the alert pops up
+  setTimeout(function () {
+    alert('Phone number submitted: ' + groups[0].textContent + '-' + groups[1].textContent + '-' + groups[2].textContent);
     saveSwitch.setAttribute('aria-pressed', 'false');
-    saveLabel.textContent = 'SAVE';
-    saveLabel.classList.remove('is-saved');
-  }
+  }, 100);
 });
+
+// start on a random number, so the user has to turn it to their own number
+numbers[0] = Math.floor(Math.random() * 1000);
+numbers[1] = Math.floor(Math.random() * 1000);
+numbers[2] = Math.floor(Math.random() * 10000);
+
+groups[0].textContent = String(numbers[0]).padStart(3, '0');
+groups[1].textContent = String(numbers[1]).padStart(3, '0');
+groups[2].textContent = String(numbers[2]).padStart(4, '0');
+
+needle.style.setProperty('--pos', numbers[0] / 999 * 100 + '%');
 
 
