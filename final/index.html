@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tune in your phone number</title>
+  <title>Input your phone number</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="final.css">
 </head>
 <body>
   <main class="stage">
-    <h1 class="visually-hidden">Tune in your phone number</h1>
+    <h1 class="visually-hidden">Input your phone number</h1>
 
     <div class="radio">
       <div class="control">
@@ -55,33 +55,18 @@
       </div>
     </div>
 
-    <!-- Dash switches: SAVE latches up until the number changes; RESET and RANDOM spring back -->
+    <!-- Dash buttons: SAVE stays pressed in; RESET and RANDOM pop back out -->
     <div class="switches" role="group" aria-label="Dash switches">
       <div class="switch">
-        <button class="switch__toggle" id="saveSwitch" type="button" aria-pressed="false" aria-label="Save number">
-          <span class="switch__bezel" aria-hidden="true"></span>
-          <span class="switch__hole" aria-hidden="true"></span>
-          <span class="switch__lever" aria-hidden="true"></span>
-          <span class="switch__ball" aria-hidden="true"></span>
-        </button>
+        <button class="switch__toggle" id="saveSwitch" type="button" aria-pressed="false" aria-label="Save number"></button>
         <span class="switch__label" id="saveLabel">SAVE</span>
       </div>
       <div class="switch">
-        <button class="switch__toggle" id="resetSwitch" type="button" aria-pressed="false" aria-label="Reset number to zero">
-          <span class="switch__bezel" aria-hidden="true"></span>
-          <span class="switch__hole" aria-hidden="true"></span>
-          <span class="switch__lever" aria-hidden="true"></span>
-          <span class="switch__ball" aria-hidden="true"></span>
-        </button>
+        <button class="switch__toggle" id="resetSwitch" type="button" aria-pressed="false" aria-label="Reset number to zero"></button>
         <span class="switch__label">RESET</span>
       </div>
       <div class="switch">
-        <button class="switch__toggle" id="randomSwitch" type="button" aria-pressed="false" aria-label="Randomize number">
-          <span class="switch__bezel" aria-hidden="true"></span>
-          <span class="switch__hole" aria-hidden="true"></span>
-          <span class="switch__lever" aria-hidden="true"></span>
-          <span class="switch__ball" aria-hidden="true"></span>
-        </button>
+        <button class="switch__toggle" id="randomSwitch" type="button" aria-pressed="false" aria-label="Randomize number"></button>
         <span class="switch__label">RANDOM</span>
       </div>
     </div>
